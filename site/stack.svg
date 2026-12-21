@@ -1,0 +1,23 @@
+<svg viewBox="0 0 560 350" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <radialGradient id="halo"><stop stop-color="#ff702c" stop-opacity=".36"/><stop offset="1" stop-color="#ff641b" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fade"><stop offset=".25" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+  <mask id="m"><ellipse cx="298" cy="183" rx="274" ry="182" fill="url(#fade)"/></mask>
+  <pattern id="grid" width="88" height="44" patternUnits="userSpaceOnUse"><path d="m0 0 88 44m0-44L0 44" stroke="#ffab82" opacity=".32" stroke-width=".8"/><circle r="2" cx="44" cy="22" fill="#ffc29a"/></pattern>
+  <linearGradient id="side"><stop stop-color="#882804"/><stop offset=".22" stop-color="#ff6e22"/><stop offset=".48" stop-color="#b53b04"/><stop offset=".5" stop-color="#ffb579"/><stop offset=".55" stop-color="#ff7b34"/><stop offset="1" stop-color="#a6380b"/></linearGradient>
+  <linearGradient id="top" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffcf88"/><stop offset=".35" stop-color="#ff984a"/><stop offset=".78" stop-color="#ff6a1b"/><stop offset="1" stop-color="#ffb66b"/></linearGradient>
+  <linearGradient id="dark" x2="0" y2="1"><stop stop-color="#241411"/><stop offset="1" stop-color="#822d09"/></linearGradient>
+  <path id="plate" d="M-104 -6 -13 -54 Q0 -61 13 -54L104 -6Q117 1 104 8L13 56Q0 63 -13 56L-104 8Q-117 1 -104 -6Z"/>
+  <g id="layer" stroke-linejoin="round"><path d="M-110.5 1v12q0 4 6.5 7l91 48q13 7 26 0l91-48q6.5-3 6.5-7V1" fill="url(#side)" stroke="#ff9a5c"/><use href="#plate" stroke="#ffb477" stroke-width="1.5"/></g>
+  <g id="pin"><circle r="12" fill="#ff761b" opacity=".16"/><circle r="4" fill="#ff873e" stroke="#ffe6c7"/></g>
+ </defs>
+ <g mask="url(#m)"><rect width="560" height="350" fill="url(#grid)"/><path d="M22 72 554 338M20 278 546 15M317 0V350M85 20 530 242M80 319 547 85" fill="none" stroke="#ff9c56" stroke-width="1" stroke-dasharray="4 6"/></g>
+ <ellipse cx="314" cy="188" rx="225" ry="165" fill="url(#halo)"/>
+ <g transform="translate(317 222)"><use href="#plate" transform="scale(1.22) translate(0 12)" fill="none" stroke="#fa7c3a" stroke-opacity=".56" stroke-dasharray="4 4"/>
+ <use href="#layer" fill="url(#dark)"/><use href="#layer" y="-46" fill="url(#dark)"/><use href="#layer" y="-92" fill="url(#top)"/>
+ <g transform="translate(0 -92) scale(.85)" fill="none" stroke="#fff0cf" opacity=".65"><use href="#plate"/><use href="#plate" transform="scale(.86)"/><use href="#plate" transform="scale(.72)"/></g>
+ <path d="m-33-91 33-18 33 18-33 18z" fill="#fff5dc"/><path d="m-20-91 20-11 20 11-20 11z" fill="#ff7d28"/>
+ </g>
+ <use href="#pin" x="144" y="132"/><use href="#pin" x="449" y="110"/><use href="#pin" x="481" y="220"/><use href="#pin" x="186" y="249"/>
+ <path d="M202 77v10m-5-5h10m219 182v10m-5-5h10m-36-218v10m-5-5h10" stroke="#ffd6ac"/>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "repo": "FreeStack",
+  "brand": "FreeStack",
+  "headline": "Build more.",
+  "accentLine": "Spend nothing.",
+  "intro": "Discover free developer tools, compare usage limits, and find the right fit for your next project.",
+  "placeholder": "Search tools, categories, or features…",
+  "color": "#ff905b",
+  "rgb": "255,144,91",
+  "hero": "stack.svg",
+  "featured": "Databases"
+}
