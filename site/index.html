@@ -19,7 +19,7 @@
   <main class="wrap">
     <section class="hero">
       <img class="art" src="stack.svg" alt="">
-      <div class="eyebrow"><i></i>Community directory <em>/</em> 40 tools <em>/</em> 11 categories</div>
+      <div class="eyebrow"><i></i>Community directory <em>/</em> 121 tools <em>/</em> 24 categories</div>
       <h1>Build more. <span>Spend nothing.</span></h1>
       <p>Discover free developer tools, compare usage limits, and find the right fit for your next project.</p>
       <label class="search"><span data-i="search"></span><input type="search" id="query" aria-label="Search tools" placeholder="Search tools, categories, or features…"><kbd>/</kbd></label>
@@ -36,11 +36,12 @@
           <label class="sort"><span data-i="sort"></span><select id="order" aria-label="Sort tools"><option>Featured</option><option>Newest</option><option>Name A–Z</option><option>Last reviewed</option></select><span data-i="down"></span></label>
         </div>
         <div id="options" hidden></div>
+        <div id="shortlist" hidden><span id="selection"></span><div class="space"></div><button id="clear">Clear</button><button class="primary" id="compare">Compare</button></div>
         <div id="grid"><p>Loading the directory…</p></div>
         <div id="empty" hidden><h3>No tools here yet</h3><p>Try another search or change the filters.</p><button id="reset">Show all tools</button></div>
       </section>
     </div>
-    <footer><span id="freshness"></span><a href="https://github.com/ricotriwahyu/FreeStack/issues/new?template=resource.yml">Suggest a correction ↗</a><a href="https://github.com/ricotriwahyu/FreeStack">GitHub ↗</a></footer>
+    <footer><span id="freshness"></span><a href="resources.json" download>JSON ↓</a><a href="resources.csv" download>CSV ↓</a><a href="https://github.com/ricotriwahyu/FreeStack/issues/new?template=resource.yml">Suggest a correction ↗</a><a href="https://github.com/ricotriwahyu/FreeStack">GitHub ↗</a></footer>
   </main>
   <dialog aria-labelledby="detail-title"><form method="dialog"><button class="close" aria-label="Close details">✕</button></form><div id="detail"></div></dialog>
 </body></html>

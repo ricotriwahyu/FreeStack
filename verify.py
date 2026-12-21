@@ -34,6 +34,14 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory='site
     page.locator('#saved').click()
     assert page.locator('article').count() == 1
     page.locator('#explore').click()
+    for i in range(3):
+        page.locator('.choose').nth(i).click()
+    assert page.locator('.choose').nth(3).is_disabled()
+    page.locator('#compare').click()
+    assert page.locator('dialog table a').count() == 3
+    page.keyboard.press('Escape')
+    page.locator('#clear').click()
+    assert page.locator('#shortlist').is_hidden()
     page.locator('#filters').click()
     page.locator('#options input').first.check()
     assert page.locator('article').count() == sum(r['card'] == 'No' for r in items)
