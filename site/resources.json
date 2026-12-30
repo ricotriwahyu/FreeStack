@@ -482,6 +482,22 @@
       "lastReachable": "2026-12-30"
     },
     {
+      "name": "Prism",
+      "category": "Dev tools",
+      "icon": "",
+      "color": "b39bff",
+      "card": "No",
+      "model": "Open source",
+      "description": "Compare local translation JSON files for missing keys and inconsistent placeholders.",
+      "limit": "1 MiB per file · browser comparison only",
+      "url": "https://github.com/ThamaraiselvanS2005/prism",
+      "reviewed": "2026-12-30",
+      "added": "2026-12-30",
+      "status": null,
+      "checked": null,
+      "lastReachable": null
+    },
+    {
       "name": "Figma",
       "category": "Design",
       "icon": "figma",
@@ -1232,6 +1248,22 @@
       "status": 200,
       "checked": "2026-12-30",
       "lastReachable": "2026-12-30"
+    },
+    {
+      "name": "Zipline",
+      "category": "CI/CD",
+      "icon": "",
+      "color": "78daba",
+      "card": "No",
+      "model": "Hosted",
+      "description": "Run GitHub Actions jobs on hosted runners. Jobs wait at the free limit unless you add a payment card.",
+      "limit": "12,000 vCPU-minutes / month · 6,000 min at 2 vCPUs",
+      "url": "https://zipline.fast/pricing",
+      "reviewed": "2026-12-30",
+      "added": "2026-12-30",
+      "status": null,
+      "checked": null,
+      "lastReachable": null
     },
     {
       "name": "Jenkins",

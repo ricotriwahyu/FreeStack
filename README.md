@@ -6,7 +6,7 @@ Discover free developer tools, compare usage limits, and find the right fit for 
 
 ![Directory preview](preview.png)
 
-**121 resources** across **24 categories** · Updated 2026-12-30 UTC
+**123 resources** across **24 categories** · Updated 2026-12-30 UTC
 
 Daily checks track link availability. Limits and card requirements are reviewed manually. Unknown means the requirement was not confirmed. Follow the source links for current terms. Local tools may require your own hardware.
 
@@ -49,6 +49,7 @@ Daily checks track link availability. Limits and card requirements are reviewed 
 | Resource | Free allowance | Card | Reviewed |
 | --- | --- | --- | --- |
 | [CircleCI](https://circleci.com/pricing/) | 30,000 credits / month · 5 active users | No | 2026-12-21 |
+| [Zipline](https://zipline.fast/pricing) | 12,000 vCPU-minutes / month · 6,000 min at 2 vCPUs | No | 2026-12-30 |
 | [Jenkins](https://www.jenkins.io/) | Self-hosted · own agents | No | 2026-12-21 |
 | [Argo CD](https://argo-cd.readthedocs.io/en/stable/) | Self-hosted · Kubernetes required | No | 2026-12-21 |
 
@@ -103,6 +104,7 @@ Daily checks track link availability. Limits and card requirements are reviewed 
 | [Postman](https://www.postman.com/pricing/) | Individual use · core client tools | Unknown | 2026-12-21 |
 | [Docker Hub](https://www.docker.com/pricing/) | 100 pulls / hour for free accounts | Unknown | 2026-12-21 |
 | [Bruno](https://github.com/usebruno/bruno) | Local client · community edition | No | 2026-12-21 |
+| [Prism](https://github.com/ThamaraiselvanS2005/prism) | 1 MiB per file · browser comparison only | No | 2026-12-30 |
 
 ## Domains & DNS
 
