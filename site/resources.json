@@ -493,9 +493,9 @@
       "url": "https://github.com/ThamaraiselvanS2005/prism",
       "reviewed": "2026-12-30",
       "added": "2026-12-30",
-      "status": null,
-      "checked": null,
-      "lastReachable": null
+      "status": 200,
+      "checked": "2026-12-30",
+      "lastReachable": "2026-12-30"
     },
     {
       "name": "Figma",
@@ -1261,9 +1261,9 @@
       "url": "https://zipline.fast/pricing",
       "reviewed": "2026-12-30",
       "added": "2026-12-30",
-      "status": null,
-      "checked": null,
-      "lastReachable": null
+      "status": 200,
+      "checked": "2026-12-30",
+      "lastReachable": "2026-12-30"
     },
     {
       "name": "Jenkins",
