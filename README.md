@@ -6,7 +6,7 @@ Discover free developer tools, compare usage limits, and find the right fit for 
 
 ![Directory preview](preview.png)
 
-**123 resources** across **24 categories** · Updated 2026-12-30 UTC
+**123 resources** across **24 categories** · Updated 2026-12-31 UTC
 
 Daily checks track link availability. Limits and card requirements are reviewed manually. Unknown means the requirement was not confirmed. Follow the source links for current terms. Local tools may require your own hardware.
 
