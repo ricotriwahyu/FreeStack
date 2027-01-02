@@ -52,6 +52,55 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory='site
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
     page.locator('#categories button').nth(1).click()
     assert page.locator('article').count() == sum(r['category'] == items[0]['category'] for r in items)
+    students = json.loads(Path('site/students.json').read_text(encoding='utf-8'))['items']
+    page.locator('#students').click()
+    page.locator('#benefits').wait_for()
+    page.wait_for_load_state('networkidle')
+    page.evaluate('document.fonts.ready')
+    page.reload(wait_until='networkidle')
+    assert page.locator('article').count() == len(students)
+    assert page.locator('footer [data-export="csv"]').get_attribute('href') == 'students.csv'
+    page.screenshot(path='students-preview.png')
+    for model in ('Free', 'Discount', 'Credits', 'Trial'):
+        page.locator(f'#types [data-type="{model}"]').click()
+        assert page.locator('article').count() == sum(r['model'] == model for r in students)
+    page.locator('#types [data-type="Credits"]').click()
+    page.locator('#proof').select_option('School email')
+    assert page.locator('article').count() == 1
+    assert page.locator('.claim').get_attribute('href') == 'https://azure.microsoft.com/en-us/free/students'
+    page.locator('.save').click()
+    page.locator('.choose').click()
+    page.locator('#proof').select_option('GitHub Education')
+    page.locator('article').filter(has_text='Heroku').locator('.choose').click()
+    page.locator('#compare').click()
+    assert 'No rollover' in page.locator('dialog').inner_text()
+    assert 'School email' in page.locator('dialog').inner_text()
+    page.keyboard.press('Escape')
+    page.locator('#clear').click()
+    page.locator('#query').fill('no-such-perk')
+    page.locator('#reset').click()
+    assert page.locator('article').count() == len(students)
+    page.locator('#query').fill('Spotify Indonesia')
+    assert page.locator('article .badge').inner_text() == 'Discount'
+    page.locator('article .title').click()
+    assert 'SheerID' in page.locator('dialog').inner_text()
+    page.keyboard.press('Escape')
+    page.locator('#query').fill('')
+    for width in (320, 390, 768, 1024, 1280):
+        page.set_viewport_size({'width': width, 'height': 844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+    page.locator('#saved').click()
+    page.locator('#benefits').wait_for(state='hidden')
+    assert page.locator('article').count() == 2
+    page.locator('#explore').click()
+    page.locator('#explore.active').wait_for()
+    assert page.locator('article').count() == len(items)
+    page.locator('#query').fill('Figma')
+    page.get_by_role('button',name='Figma',exact=True).click()
+    page.locator('dialog .partner').click()
+    assert page.locator('dialog .primary').get_attribute('href') == 'https://www.figma.com/education/'
+    page.keyboard.press('Escape')
+    page.wait_for_load_state('networkidle')
     assert not errors, errors
     browser.close()
     server.shutdown()

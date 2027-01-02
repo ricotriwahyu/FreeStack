@@ -1,4 +1,24 @@
 @font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900;font-display:swap}
+#discover{color:var(--accent);width:fit-content;margin-top:17px;font-size:13px;font-weight:550}
+#discover:hover,.claim:hover{text-decoration:underline;text-underline-offset:4px}
+.partner{margin:16px auto 0;color:var(--accent);font-weight:550;font-size:13px;text-align:left;line-height:1.5}
+#students small{font-variant-numeric:tabular-nums;color:var(--accent);background:rgba(var(--rgb),.12)}
+#benefits,#types,#types button,#benefits label{display:flex;align-items:center;flex-wrap:wrap}
+#benefits{gap:14px;justify-content:space-between;padding:23px 0 14px;font-size:13px;color:#c3c4cc}
+#types{gap:8px}#types button,#proof{font-size:13px;border:1px solid #35373e;border-radius:9px;padding:10px 13px;min-height:40px;background:#16171b;line-height:1.35}
+#types button{gap:8px;font-weight:550}#types button[aria-pressed=true]{border-color:rgba(var(--rgb),.6);color:var(--accent);background:rgba(var(--rgb),.11)}
+#types small{font-size:12px;padding:0;background:none;color:inherit;opacity:.85;font-variant-numeric:tabular-nums}#proof{color:white;max-width:100%}
+details#guide{padding:10px 0 17px;margin:0;border:0;border-bottom:1px solid var(--line)}#guide summary{font-size:13px;line-height:1.6;color:#c8c9d1}
+#guide summary:before{content:'+';color:var(--accent);font-size:17px}#guide[open] summary:before{content:'−'}
+.steps{display:grid;gap:20px;grid-template-columns:repeat(3,1fr);margin:12px 0;padding:18px;border-radius:12px;background:var(--panel);line-height:1.65;color:#bcbcc6}
+.steps b{display:block;color:white;font-weight:600;margin-bottom:5px}.steps a{display:block;margin:5px 0 0;color:var(--accent)}
+.badge{font-size:11px;font-weight:600;padding:4px 7px;border-radius:6px;color:#86e4bb;background:#19352e;margin-left:auto}
+.badge.credits{color:#9dcaff;background:#203149}.badge.discount{color:#ffd197;background:#402e19}.badge.trial{color:#d5b5ff;background:#35264d}
+.term{color:#bcbcc8;line-height:1.55;margin:8px 0 0;font-size:12px}.claim{position:relative;z-index:1;color:var(--accent);font-size:13px;font-weight:550;margin-top:10px;min-height:26px}
+article:has(.claim) .cardtop{gap:7px}article:has(.claim) .tag{margin-right:0}article:has(.claim) .cardbar{line-height:1.5;align-items:center}article .logo{flex-shrink:0}
+@media(max-width:760px){#types{gap:6px}#types button{padding:8px 10px;min-height:37px}.steps{grid-template-columns:1fr;gap:16px}#benefits label{width:100%}#proof{flex:1}#benefits{padding:15px 0 5px}#guide summary{font-size:12px}}
+@media(max-width:480px){header nav.wrap{gap:11px}nav.wrap .brand{font-size:17px}nav.wrap .brand span{width:20px}nav.wrap .nav{font-size:12px}nav.wrap .git{margin-left:auto}nav.wrap .space{display:none}nav.wrap .git img{width:16px}}
+@media(max-width:360px){nav.wrap .brand span{display:none}header nav.wrap{gap:9px}nav.wrap .git{padding:0 5px}}
 .cardbar,#shortlist{display:flex;align-items:center;gap:10px;width:100%;justify-content:space-between}
 .cardbar{color:#acacb9;font-size:11px;margin-top:10px}.choose{position:relative;z-index:1;color:#dddde1;white-space:nowrap;padding:7px 0 7px 6px;font-size:12px}.choose[aria-pressed=true],table a{color:var(--accent)}button:disabled{opacity:.45;cursor:default}
 #shortlist{border:1px solid #4c413a;border-radius:10px;padding:9px 14px;margin-bottom:14px;background:#241d19;position:sticky;top:8px;z-index:4;font-size:13px;box-shadow:0 8px 24px #0003}#shortlist button{height:34px}#shortlist .primary{margin-left:5px}

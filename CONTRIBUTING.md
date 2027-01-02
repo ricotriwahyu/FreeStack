@@ -13,6 +13,12 @@ Suggest a free developer tool, correct an allowance or flag a discontinued plan.
 
 Keep the header and use one tab-separated line per listing. Use the nearest existing category. Fill every field. Use `Hosted` or `Open source` for `model`, and `No`, `Required` or `Unknown` for `card`. Use a lowercase icon slug with letters, digits or hyphens, even if no SVG exists. The interface falls back to initials. Enter six hexadecimal digits without `#` and a review date in `YYYY-MM-DD` format. Update existing entries rather than adding the same name or source again.
 
+### Student benefits
+
+Use `students.tsv` for a separate student plan or student-only benefit. Keep names distinct across both catalogs so bookmarks remain stable. Use the standard columns plus `proof` (GitHub Education, School email, Enrollment, School invitation or SheerID) and `term` (expiry, renewal and restrictions). Set `model` to `Free`, `Credits`, `Discount` or `Trial`. A paid plan is a discount even if it includes an introductory price. Mark unknown payment requirements `Unknown`; `Card or PayPal` is available when a provider explicitly accepts either. Include regional restrictions and pricing currency where applicable.
+
+Link to the official student page or the exact `https://education.github.com/pack#offer-id` anchor. Only this pack permits multiple anchors on one source. Daily checks share one request across the pack and flag missing offer IDs. The check does not establish eligibility or ongoing availability. Verify terms manually before changing `reviewed`.
+
 Submit only source edits. The publication workflow regenerates README and website data. Locally, use Python 3.11+:
 
 ```sh

@@ -32,5 +32,6 @@ if __name__ == '__main__':
         for source, ext in [(f'files/{family}-latin-wght-normal.woff2', 'woff2'), ('LICENSE', 'txt')]:
             with urlopen(base + source, timeout=20) as response:
                 (assets / f'{family}.{ext}').write_bytes(response.read())
-    with open('resources.tsv', encoding='utf-8') as source, ThreadPoolExecutor(6) as pool:
-        list(pool.map(icon, {r['icon'] for r in csv.DictReader(source, delimiter='\t')}))
+    for catalog in ('resources.tsv', 'students.tsv'):
+        with open(catalog, encoding='utf-8') as source, ThreadPoolExecutor(6) as pool:
+            list(pool.map(icon, {r['icon'] for r in csv.DictReader(source, delimiter='\t')}))

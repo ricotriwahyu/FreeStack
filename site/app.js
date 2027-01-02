@@ -1,6 +1,9 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const paths = {
+  student: 'M2 9 12 4 22 9 12 14zM6 11v6q6 5 12 0v-6M22 9v7',
+  Cloud: 'M7 18a5 5 0 1 1 0-10 6 6 0 0 1 12 2 4 4 0 0 1 0 8z',
+  Hardware: 'M3 4h18v13H3zM12 17v4M7 21h10',
   Authentication: 'M14 7a5 5 0 1 0-2 6l4 4v3h4v-4l-6-6zM7 8h1',
   Media: 'M3 4h18v16H3zM3 17l5-5 4 4 4-6 5 6M8 8h1',
   'Public APIs': 'M9 3H5v18h4M15 3h4v18h-4M9 12h6',
@@ -48,8 +51,11 @@ function el(tag, cls, text) {
 const key = `saved:${document.body.dataset.brand}`;
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch {}
-let data, category = '', onlySaved = false;
+let data, category = '', onlySaved = false, studentMode = false, benefit = '';
 const sort = $('#order'), query = $('#query'), grid = $('#grid');
+const proof = $('#proof');
+const toolPlaceholder = query.placeholder;
+const toolOnly = ['Open source','Hosted free tier','Self-hosted'];
 const filters = {
   'No credit card': r => r.card === 'No',
   'Known card policy': r => r.card !== 'Unknown',
@@ -83,13 +89,15 @@ $('#compare').onclick = () => {
   title.id = 'detail-title';
   const tools = data.items.filter(r => selection.has(r.name));
   const table = el('table','');
-  for (const [key, label] of Object.entries({name:'Tool', category:'Category', limit:'Free limit', card:'Credit card', model:'Type', description:'Best for', reviewed:'Reviewed', url:'Source'})) {
+  const perks = tools.some(r => r.proof);
+  const extra = perks ? {proof:'Verification',term:'Term & renewal'} : {};
+  for (const [key, label] of Object.entries({name:'Tool', category:'Category', limit:perks?'Offer':'Free limit', card:'Card policy', model:'Type', ...extra, description:'Best for', reviewed:'Reviewed', url:'Source'})) {
     const row = table.insertRow(); row.append(el('th','',label));
     for (const r of tools) {
       const cell = row.insertCell();
       if (key === 'url') {
         const a = el('a','','Official page ↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; cell.append(a);
-      } else cell.textContent = r[key];
+      } else cell.textContent = r[key] || '—';
     }
   }
   const scroller = el('div','scroll'); scroller.append(table);
@@ -110,10 +118,20 @@ function details(r) {
   const title = el('h2', '', r.name), facts = el('dl', ''), link = el('a', 'primary', 'View official source ↗');
   title.id = 'detail-title'; link.href = r.url; link.target = '_blank'; link.rel = 'noopener';
   const status = !r.checked ? 'Not checked' : r.status >= 200 && r.status < 300 ? 'Reachable' : [404,410].includes(r.status) ? 'Missing · needs review' : 'Unconfirmed';
-  for (const [k,v] of Object.entries({'Free limit':r.limit, 'Card':r.card, 'Type':r.model, 'Reviewed':r.reviewed, 'Link check':`${status} ${r.checked || ''}`, 'Added':r.added})) {
+  const plan = r.proof ? {Benefit:r.limit,Verification:r.proof,'Term & renewal':r.term} : {'Free limit':r.limit};
+  for (const [k,v] of Object.entries({...plan, 'Card':r.card, 'Type':r.model, 'Reviewed':r.reviewed, 'Link check':`${status} ${r.checked || ''}`, 'Added':r.added})) {
     facts.append(el('dt', '', k), el('dd', '', v));
   }
+  if (r.proof) link.textContent = r.url.startsWith('https://education.github.com/pack#') ? 'View in Student Pack ↗' : 'View student offer ↗';
   $('#detail').replaceChildren(logo(r), title, el('p', '', r.description), facts, link);
+  if (!r.proof) {
+    const partner = data.items.find(item => item.proof && item.name.startsWith(r.name+' '));
+    if (partner) {
+      const studentLink = el('button','partner',`Student offer: ${partner.name} ↗`);
+      studentLink.onclick = () => details(partner);
+      $('#detail').append(studentLink);
+    }
+  }
   $('dialog').showModal();
 }
 function card(r) {
@@ -128,6 +146,7 @@ function card(r) {
     else { save.setAttribute('aria-pressed', saved.has(r.name)); $('#saved small').textContent = saved.size; }
   };
   top.append(logo(r), el('span','tag',r.category), save);
+  if (r.proof) top.insertBefore(el('span',`badge ${r.model.toLowerCase()}`,r.model),save);
   const title = el('button', 'title', r.name), limit = el('div','limit', r.limit);
   title.insertAdjacentHTML('beforeend', icon('external')); title.onclick = () => details(r);
   limit.insertAdjacentHTML('afterbegin', icon('limit'));
@@ -138,10 +157,16 @@ function card(r) {
     if (selection.has(r.name)) selection.delete(r.name); else if (selection.size < 3) selection.add(r.name);
     updateSelection();
   };
-  const label = r.card === 'Required' ? 'Card required' : r.card === 'No' ? 'No card' : 'Card unknown';
-  const kind = r.limit.startsWith('Self-hosted') ? 'Self-hosted' : r.model;
+  const label = {'Required':'Card required','No':'No card','Card or PayPal':'Card or PayPal'}[r.card] || 'Card unknown';
+  const kind = r.proof || (r.limit.startsWith('Self-hosted') ? 'Self-hosted' : r.model);
   bar.append(el('span','',`${kind} · ${label}`), choose);
-  article.append(top, title, el('p','',r.description), limit, bar);
+  article.append(top, title, el('p','',r.description), limit);
+  if (r.proof) {
+    const claim = el('a','claim',r.url.startsWith('https://education.github.com/pack#') ? 'View in Student Pack ↗' : 'View student offer ↗');
+    claim.href = r.url; claim.target = '_blank'; claim.rel = 'noopener';
+    claim.setAttribute('aria-label',`View offer for ${r.name}`);
+    article.append(el('div','term',r.term),bar,claim);
+  } else article.append(bar);
   return article;
 }
 function render() {
@@ -153,14 +178,27 @@ function render() {
   $('#filters').classList.toggle('applied', !!active.length);
   $('#saved small').textContent = saved.size;
   $('#saved').classList.toggle('active', onlySaved);
-  $('#explore').classList.toggle('active', !onlySaved);
-  const rows = data.items.filter(r => (!onlySaved || saved.has(r.name)) && active.every(fn => fn(r)) &&
-    terms.every(t => [r.name,r.category,r.description,r.limit,r.model,r.url].join(' ').toLowerCase().includes(t)));
-  const cats = [...new Set(data.items.map(r => r.category))];
+  $('#explore').classList.toggle('active', !onlySaved && !studentMode);
+  $('#students').classList.toggle('active',studentMode);
+  const scope = data.items.filter(r => onlySaved ? saved.has(r.name) : !!r.proof === studentMode);
+  const matches = scope.filter(r => active.every(fn => fn(r)) && (!proof.value || proof.value === r.proof) &&
+    terms.every(t => [r.name,r.category,r.description,r.limit,r.model,r.url,r.term,r.proof,r.proof?'student education':''].join(' ').toLowerCase().includes(t)));
+  const rows = matches.filter(r => !benefit || r.model === benefit);
+  const cats = [...new Set(scope.map(r => r.category))];
   const catsEl = $('#categories');
-  if (!catsEl.children.length) {
+  if (studentMode) {
+    const inCategory=matches.filter(r=>!category||r.category===category);
+    for(const button of $('#types').children){
+      const type=button.dataset.type;
+      button.setAttribute('aria-pressed',type===benefit);
+      button.querySelector('small').textContent=inCategory.filter(r=>!type||r.model===type).length;
+    }
+  }
+  if (!catsEl.children.length || onlySaved) {
+    if(!cats.includes(category))category='';
+    catsEl.replaceChildren();
     for (const name of ['', ...cats]) {
-      const button = el('button','', name || 'All tools');
+      const button = el('button','', name || (studentMode?'All benefits':'All tools'));
       button.insertAdjacentHTML('afterbegin', icon(name || 'grid'));
       button.append(el('small','')); button.dataset.category = name;
       button.onclick = () => { category = name; render(); };
@@ -177,7 +215,7 @@ function render() {
   if (sort.value === 'Name A–Z') visible.sort((a,b) => a.name.localeCompare(b.name));
   if (sort.value === 'Newest') visible.sort((a,b) => b.added.localeCompare(a.added));
   if (sort.value === 'Last reviewed') visible.sort((a,b) => b.reviewed.localeCompare(a.reviewed));
-  $('#heading').textContent = category || (onlySaved ? 'Saved tools' : 'All tools');
+  $('#heading').textContent = category || (onlySaved ? 'Saved' : studentMode?'Student offers':'All tools');
   $('#count').textContent = visible.length;
   $('#empty').hidden = !!visible.length;
   grid.replaceChildren(...visible.map(card));
@@ -187,27 +225,59 @@ $('#filters').onclick = () => {
   $('#options').hidden = !$('#options').hidden;
   $('#filters').setAttribute('aria-expanded', !$('#options').hidden);
 };
-function reset(showSaved) {
-  onlySaved = showSaved; category = ''; query.value = ''; sort.selectedIndex = 0;
-  document.querySelectorAll('#options input').forEach(box => box.checked = false);
+function reset() {
+  onlySaved = location.hash === '#saved'; studentMode = location.hash === '#students';
+  category = ''; benefit = ''; proof.value = ''; query.value = ''; sort.selectedIndex = 0;
+  $('#categories').replaceChildren();
+  $('#regular-hero').hidden = $('#discover').hidden = studentMode;
+  $('#benefits').hidden = $('#guide').hidden = $('#student-hero').hidden = !studentMode;
+  $('#guide').open=false;
+  $('#options').hidden=true; $('#filters').setAttribute('aria-expanded','false');
+  query.placeholder = studentMode?'Search benefits, tools or eligibility…':toolPlaceholder;
+  $('#empty h3').textContent=studentMode?'No matching benefits':'No tools here yet';
+  $('#reset').textContent=studentMode?'Show all benefits':'Show all tools';
+  document.querySelectorAll('[data-export]').forEach(a=>a.href=`${studentMode?'students':'resources'}.${a.dataset.export}`);
+  document.querySelectorAll('#options input').forEach(box => {
+    box.checked = false; box.parentElement.hidden=studentMode && toolOnly.includes(box.value);
+  });
   render();
 }
-$('#saved').onclick = () => reset(true);
-$('#explore').onclick = $('#reset').onclick = () => reset(false);
+function navigate(hash) {
+  if(location.hash===hash)reset();else location.hash=hash;
+}
+window.addEventListener('hashchange',reset);
+$('#saved').onclick = () => navigate('#saved');
+$('#students').onclick = e => {e.preventDefault();navigate('#students');};
+$('#explore').onclick = () => navigate('');
+$('#reset').onclick = () => onlySaved?navigate(''):reset();
+proof.onchange=render;
+for (const [type,label] of [['','All'],['Free','Free'],['Credits','Credits'],['Discount','Discounts'],['Trial','Trials']]) {
+  const button=el('button','',label);button.dataset.type=type;button.append(el('small',''));
+  button.onclick=()=>{benefit=type;render();};$('#types').append(button);
+}
 query.oninput = sort.onchange = render;
 document.addEventListener('keydown', e => {
   if (e.key === '/' && !e.ctrlKey && !e.metaKey && !$('dialog').open && document.activeElement !== query) {
     e.preventDefault(); query.focus();
   }
 });
-fetch('resources.json').then(r => r.json()).then(result => {
-  data = result;
-  saved = new Set(data.items.filter(r => saved.has(r.name)).map(r => r.name));
+async function catalog(name){
+  const response=await fetch(`${name}.json`);
+  if(!response.ok)throw Error('Catalog unavailable');
+  return response.json();
+}
+Promise.all([catalog('resources'),catalog('students').catch(()=>null)]).then(([result,students]) => {
+  data = {...result,items:[...result.items,...(students?.items||[])]};
+  if(!students){
+    $('#student-hero p').textContent='Student offers could not be loaded. Please reload or use the student CSV.';
+  }
+  for(const method of [...new Set(students?.items.map(r=>r.proof)||[])].sort())proof.add(new Option(method,method));
+  if(students)saved = new Set(data.items.filter(r => saved.has(r.name)).map(r => r.name));
   $('#freshness').textContent = `Updated ${data.date} UTC · Limits reviewed manually · Links checked daily`;
   if (data.removed.length) {
     const archive = el('details',''); archive.append(el('summary','','Removed listings'));
     data.removed.forEach(r => archive.append(el('p','',`${r.name} · ${r.removed}`)));
     $('main').append(archive);
   }
-  render();
+  reset();
 }).catch(() => grid.textContent = 'Could not load tools. Reload the page or download the CSV.');
