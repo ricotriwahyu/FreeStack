@@ -11,6 +11,7 @@
   <header><nav class="wrap">
     <a class="brand" href="./"><span data-i="brand"></span>FreeStack</a>
     <button class="nav active" id="explore">Explore</button>
+    <a class="nav" id="students" href="#students"><span data-i="student"></span>Students <small>84</small></a>
     <button class="nav" id="saved"><span data-i="bookmark"></span>Saved <small>0</small></button>
     <div class="space"></div>
     <a class="submit" href="https://github.com/ricotriwahyu/FreeStack/issues/new?template=resource.yml" target="_blank" rel="noopener"><span data-i="plus"></span>Submit a tool</a>
@@ -19,15 +20,34 @@
   <main class="wrap">
     <section class="hero">
       <img class="art" src="stack.svg" alt="">
-      <div class="eyebrow"><i></i>Community directory <em>/</em> 123 tools <em>/</em> 24 categories</div>
-      <h1>Build more. <span>Spend nothing.</span></h1>
-      <p>Discover free developer tools, compare usage limits, and find the right fit for your next project.</p>
+      <div id="regular-hero">
+        <div class="eyebrow"><i></i>Community directory <em>/</em> 123 tools <em>/</em> 24 categories</div>
+        <h1>Build more. <span>Spend nothing.</span></h1>
+        <p>Discover free developer tools, compare usage limits, and find the right fit for your next project.</p>
+      </div>
+      <div id="student-hero" hidden>
+        <div class="eyebrow"><i></i>Student directory <em>/</em> 84 benefits <em>/</em> Official sources</div>
+        <h1>Student <span>benefits.</span></h1>
+        <p>Find free software, cloud credits and student discounts. Check who qualifies, how to verify and when access ends.</p>
+      </div>
       <label class="search"><span data-i="search"></span><input type="search" id="query" aria-label="Search tools" placeholder="Search tools, categories, or features…"><kbd>/</kbd></label>
+      <a id="discover" href="#students"><span data-i="student"></span>Studying? Explore 84 student benefits <span data-i="external"></span></a>
     </section>
+    <section id="benefits" hidden aria-label="Student benefit filters">
+      <div id="types" role="group" aria-label="Benefit type"></div>
+      <label>Verify with <select id="proof" aria-label="Verification method"><option value="">Any method</option></select></label>
+    </section>
+    <details id="guide" hidden><summary>How to verify student status and avoid surprise charges</summary>
+      <div class="steps">
+        <p><b>GitHub Education</b>Verify active enrollment with a school email or dated documents. Students must be 13+. Reverify after two years. <a href="https://education.github.com/pack" target="_blank" rel="noopener">Open the Student Pack ↗</a></p>
+        <p><b>School email or enrollment</b>Use your current school address or the provider’s application form. SheerID may ask for proof of enrollment. Submit documents only on official sites.</p>
+        <p><b>Before you claim</b>Free access can expire. Credits cover limited usage, and discounts still cost money. Check local eligibility, auto-renewal and cancellation rules. Unknown card policy does not mean no card.</p>
+      </div>
+    </details>
     <div class="layout">
       <aside><h2>Categories</h2><div id="categories"></div>
         <details id="downloads"><summary><span data-i="download"></span>Export directory</summary>
-          <a href="resources.json" download>JSON</a><a href="resources.csv" download>CSV</a><a href="https://github.com/ricotriwahyu/FreeStack/blob/main/README.md">Markdown</a>
+          <a href="resources.json" data-export="json" download>JSON</a><a href="resources.csv" data-export="csv" download>CSV</a><a href="https://github.com/ricotriwahyu/FreeStack/blob/main/README.md">Markdown</a>
         </details>
       </aside>
       <section class="directory" aria-label="Results">
@@ -41,7 +61,7 @@
         <div id="empty" hidden><h3>No tools here yet</h3><p>Try another search or change the filters.</p><button id="reset">Show all tools</button></div>
       </section>
     </div>
-    <footer><span id="freshness"></span><a href="resources.json" download>JSON ↓</a><a href="resources.csv" download>CSV ↓</a><a href="https://github.com/ricotriwahyu/FreeStack/issues/new?template=resource.yml">Suggest a correction ↗</a><a href="https://github.com/ricotriwahyu/FreeStack">GitHub ↗</a></footer>
+    <footer><span id="freshness"></span><a href="resources.json" data-export="json" download>JSON ↓</a><a href="resources.csv" data-export="csv" download>CSV ↓</a><a href="https://github.com/ricotriwahyu/FreeStack/issues/new?template=resource.yml">Suggest a correction ↗</a><a href="https://github.com/ricotriwahyu/FreeStack">GitHub ↗</a></footer>
   </main>
   <dialog aria-labelledby="detail-title"><form method="dialog"><button class="close" aria-label="Close details">✕</button></form><div id="detail"></div></dialog>
 </body></html>
